@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matthew Shaffer — Web Developer, Plano TX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F8F9FA;
+      --bg-white: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface2: #F1F3F5;
+      --border: #E2E8F0;
+      --border-dark: #CBD5E1;
+      --navy: #1B3A6B;
+      --navy-dark: #122850;
+      --navy-light: #EEF2FF;
+      --accent: #E85D26;
+      --accent-light: #FFF3EE;
+      --text: #1F2937;
+      --text-mid: #4B5563;
+      --muted: #9CA3AF;
+      --white: #FFFFFF;
+      --green: #166534;
+      --green-light: #F0FDF4;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 3rem;
+      height: 70px;
+      background: var(--navy);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span { color: #7DD3FC; }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white) !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em !important;
+      text-transform: none !important;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .nav-phone:hover { background: #c94d1c; transform: translateY(-1px); color: var(--white) !important; }
+
+    .phone-icon { font-size: 1rem; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding: 100px 3rem 5rem;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(27,58,107,0.8) 100%);
+      pointer-events: none;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.015) 0px,
+        rgba(255,255,255,0.015) 1px,
+        transparent 1px,
+        transparent 40px
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #93C5FD;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.6; transform:scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .highlight {
+      color: #7DD3FC;
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.95rem 2rem;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 14px rgba(232,93,38,0.35);
+    }
+    .btn-primary:hover { background: #c94d1c; transform: translateY(-2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--white);
+      padding: 0.95rem 2rem;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,0.3);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.07); }
+
+    /* HERO CARD */
+    .hero-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .card-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .stat-val {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-val span { color: var(--accent); }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-light);
+      border: 1px solid #C7D2FE;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--white);
+      border-top: 3px solid var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 3rem;
+    }
+
+    .trust-bar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .trust-icon { font-size: 1.1rem; }
+
+    .trust-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-dark);
+    }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1300px; margin: 0 auto; padding: 0 3rem; }
+
+    .work { padding: 6rem 0; background: var(--bg); }
+    .services-section { padding: 6rem 0; background: var(--white); }
+    .process-section { padding: 6rem 0; background: var(--bg); }
+    .about-section { padding: 6rem 0; background: var(--navy); }
+    .cta-section { padding: 6rem 0; background: var(--accent); }
+
+    .section-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+    }
+
+    /* PROJECTS */
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      transform: translateY(-3px);
+    }
+
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .project-body { padding: 2.5rem; }
+
+    .project-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .result-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .result-check {
+      width: 18px; height: 18px;
+      background: var(--green-light);
+      border: 1.5px solid var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .project-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a4f8f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 30px
+      );
+    }
+
+    .project-visual-icon {
+      font-size: 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-badge {
+      position: absolute;
+      bottom: 1rem; right: 1rem;
+      background: var(--accent);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border-radius: 100px;
+    }
+
+    .project-card-small .project-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .project-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      border-color: var(--navy);
+      box-shadow: 0 8px 30px rgba(27,58,107,0.1);
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--navy);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::before { transform: scaleY(1); }
+
+    .service-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--navy-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    /* PROCESS */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--navy) 0px, var(--navy) 8px, transparent 8px, transparent 16px);
+      z-index: 0;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      transition: box-shadow 0.3s;
+    }
+
+    .step-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+
+    .step-number {
+      width: 52px; height: 52px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin: 0 auto 1.25rem;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--navy);
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+
+    /* ABOUT */
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 12px 12px 0 0;
+    }
+
+    .about-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .about-role {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-bottom: 1.75rem;
+    }
+
+    .about-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0.75rem;
+    }
+
+    .about-detail-icon { font-size: 1rem; }
+
+    .about-float {
+      position: absolute;
+      bottom: -1.25rem;
+      right: -1.25rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(232,93,38,0.4);
+    }
+
+    .about-float-big {
+      font-size: 1.8rem;
+      display: block;
+      line-height: 1;
+    }
+
+    .about-section-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-text strong { color: var(--white); }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white);
+      color: var(--navy);
+      padding: 0.95rem 2rem;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-white:hover { background: #F1F5F9; transform: translateY(-2px); }
+
+    /* CTA */
+    .cta-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cta-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1rem;
+    }
+
+    .cta-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--white);
+      color: var(--accent);
+      padding: 1.1rem 2.2rem;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .btn-cta-primary:hover { background: #F1F5F9; transform: translateY(-2px); }
+
+    .btn-cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      color: var(--white);
+      padding: 1.1rem 2.2rem;
+      border-radius: 4px;
+      border: 2px solid rgba(255,255,255,0.5);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-cta-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    .cta-contact-row {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      flex-wrap: wrap;
+    }
+
+    .cta-contact-item { text-align: center; }
+
+    .cta-contact-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.4rem;
+    }
+
+    .cta-contact-value {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .cta-contact-value:hover { opacity: 0.8; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      padding: 1.75rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: #7DD3FC; }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      .hero { padding: 90px 1.5rem 4rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .section-wrap { padding: 0 1.5rem; }
+      .project-card.featured { grid-template-columns: 1fr; }
+      .project-visual { min-height: 180px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps::before { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-float { position: static; margin-top: 1.5rem; display: inline-block; }
+      .cta-contact-row { gap: 2rem; }
+      footer { flex-direction: column; gap: 1.25rem; padding: 1.5rem; text-align: center; }
+      .trust-bar { padding: 1rem 1.5rem; }
+      .trust-bar-inner { gap: 1.5rem; }
+      .trust-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Matthew <span>Shaffer</span></a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li>
+        <a href="tel:4849192921" class="nav-phone">
+          <span class="phone-icon">&#128222;</span>
+          Call (484) 919-2921
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          Available for new projects &middot; Plano, TX
+        </div>
+        <h1>
+          Websites That
+          <span class="highlight">Get You More Calls.</span>
+        </h1>
+        <p class="hero-sub">I build fast, professional websites for local DFW service businesses. Most clients start getting calls from their site within the first week of launch.</p>
+        <div class="hero-actions">
+          <a href="tel:4849192921" class="btn-primary">&#128222; Call Now — It's Free to Talk</a>
+          <a href="#work" class="btn-secondary">See My Work &darr;</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <div class="card-eyebrow">// Results at a Glance</div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val">5<span>+</span></div>
+              <div class="stat-lbl">Years Building</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">&lt;5<span>d</span></div>
+              <div class="stat-lbl">Avg. Delivery</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">$0</div>
+              <div class="stat-lbl">To See a Mockup</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">100<span>%</span></div>
+              <div class="stat-lbl">Local to DFW</div>
+            </div>
+          </div>
+          <div class="card-eyebrow" style="margin-bottom: 0.75rem;">// What You Get</div>
+          <div class="tech-row">
+            <span class="tech-pill">Mobile-Ready</span>
+            <span class="tech-pill">Fast Loading</span>
+            <span class="tech-pill">SEO-Built</span>
+            <span class="tech-pill">Google-Ready</span>
+            <span class="tech-pill">Call-Optimized</span>
+            <span class="tech-pill">Plano, TX Based</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-bar-inner">
+      <div class="trust-item"><span class="trust-icon">&#9989;</span> Free Mockup Before You Pay</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-icon">&#128205;</span> Local DFW Developer</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-icon">&#9889;</span> Live in Under 5 Days</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-icon">&#128241;</span> Works on Every Device</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-icon">&#128222;</span> Real Person, Real Phone Number</div>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="section-wrap">
+      <div class="section-header-row reveal">
+        <div>
+          <div class="section-eyebrow">// Selected Work</div>
+          <h2 class="section-title">Real Projects.<br />Real Results.</h2>
+        </div>
+        <p class="section-sub">Every project is built from scratch for the specific business &mdash; no templates, no shortcuts.</p>
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card featured reveal">
+          <div class="project-body">
+            <div class="project-label">01 &mdash; Featured Project</div>
+            <h3 class="project-title">Architectural Millwork Brand Portfolio</h3>
+            <p class="project-desc">A local millwork distributor had a website showing only 4 of their 21 product brands. Customers couldn't find what they needed and were calling competitors. Built a complete replacement that fixed every problem.</p>
+            <div class="project-results">
+              <div class="result-item"><div class="result-check">&#10003;</div> Lightning-fast load times on any connection</div>
+              <div class="result-item"><div class="result-check">&#10003;</div> All 21 brands instantly searchable</div>
+              <div class="result-item"><div class="result-check">&#10003;</div> Bulletproof mobile performance &mdash; never lose a customer on a bad cell signal</div>
+              <div class="result-item"><div class="result-check">&#10003;</div> Built to convert traffic into phone calls</div>
+            </div>
+            <a href="https://matthewshafferdev.github.io/architectural-brand-portfolio/" target="_blank" class="btn-primary" style="width: fit-content;">View Live Site &rarr;</a>
+          </div>
+          <div class="project-visual">
+            <div class="project-visual-icon">&#127963;</div>
+            <div class="project-badge">Live Project</div>
+          </div>
+        </div>
+
+        <div class="project-card project-card-small reveal reveal-delay-1">
+          <div class="project-body">
+            <div>
+              <div class="project-num">02</div>
+              <h3 class="project-title">Local Landscaping Business Site</h3>
+              <p class="project-desc">One-page site for a Plano landscaping company. Services, Google review integration, and a contact section designed to turn visitors into booked jobs.</p>
+              <div class="project-results" style="margin-top: 1rem;">
+                <div class="result-item"><div class="result-check">&#10003;</div> Google reviews displayed prominently</div>
+                <div class="result-item"><div class="result-check">&#10003;</div> Click-to-call on every page</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card project-card-small reveal reveal-delay-2">
+          <div class="project-body">
+            <div>
+              <div class="project-num">03</div>
+              <h3 class="project-title">Logistics Operations Dashboard</h3>
+              <p class="project-desc">Custom tracking system for a high-volume delivery operation. Mileage, time, and revenue across 200+ weekly routes &mdash; all visible at a glance.</p>
+              <div class="project-results" style="margin-top: 1rem;">
+                <div class="result-item"><div class="result-check">&#10003;</div> 200+ routes tracked weekly</div>
+                <div class="result-item"><div class="result-check">&#10003;</div> Custom-built, no monthly fees</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="section-wrap">
+      <div class="section-header-row reveal">
+        <div>
+          <div class="section-eyebrow">// What I Offer</div>
+          <h2 class="section-title">Simple Pricing.<br />Serious Results.</h2>
+        </div>
+        <p class="section-sub">Flat rates, no surprises. You always know what you're paying before the work starts.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon-wrap">&#9889;</div>
+          <div class="service-name">Starter Site</div>
+          <p class="service-desc">A clean, fast, mobile-ready single-page site. Your services, contact info, and Google reviews front and center. Everything a local customer needs to pick up the phone.</p>
+          <div class="service-price">From $800 &mdash; $1,200</div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap">&#128187;</div>
+          <div class="service-name">Full Business Site</div>
+          <p class="service-desc">Multiple pages, contact forms, Google Maps, and SEO setup. Built for service businesses ready to compete and show up when customers search online.</p>
+          <div class="service-price">From $1,500 &mdash; $2,500</div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap">&#128295;</div>
+          <div class="service-name">Monthly Care Plan</div>
+          <p class="service-desc">Hosting, backups, uptime monitoring, and small updates handled every month. Your site keeps working while you focus on the job.</p>
+          <div class="service-price">$100 &mdash; $150 / month</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon-wrap">&#127919;</div>
+          <div class="service-name">Free Mockup First</div>
+          <p class="service-desc">I build you a custom mockup of your site before you spend a dollar. You see exactly what your business will look like online &mdash; then decide.</p>
+          <div class="service-price">Always Free</div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon-wrap">&#128205;</div>
+          <div class="service-name">Google Profile Setup</div>
+          <p class="service-desc">Get your Google Business Profile claimed, filled out, and optimized so local customers find you first. Included free with any site package.</p>
+          <div class="service-price">$100 standalone &mdash; Free with any site</div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon-wrap">&#9201;</div>
+          <div class="service-name">Fast Turnaround</div>
+          <p class="service-desc">Most sites are live in under 5 days. No waiting weeks for a developer to get back to you. You call me, I answer, we get it done.</p>
+          <div class="service-price">Your competitive edge</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="section-wrap">
+      <div class="section-header-row reveal">
+        <div>
+          <div class="section-eyebrow">// How It Works</div>
+          <h2 class="section-title">From First Call<br />to Live Site.</h2>
+        </div>
+        <p class="section-sub">Four steps. No jargon. No surprises. You'll always know exactly where things stand.</p>
+      </div>
+      <div class="process-steps reveal">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-title">We Talk</div>
+          <p class="step-desc">Quick call about your business, your customers, and what you need. 15 minutes. No pressure, no pitch.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-title">You See It First</div>
+          <p class="step-desc">I build a custom mockup of your site before any agreement. Zero cost, zero obligation. You approve before I build.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-title">Fast Build</div>
+          <p class="step-desc">Once approved, your full site is ready for review in 3 to 5 business days. You get one round of revisions included.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-title">Go Live</div>
+          <p class="step-desc">I handle launch, hosting, and domain setup. Your site is live and you start getting found. I'm still one call away after that.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="section-wrap">
+      <div class="about-inner">
+        <div class="reveal">
+          <div class="about-card">
+            <div class="about-name">Matthew Shaffer</div>
+            <div class="about-role">// Web Developer &amp; Digital Strategist &bull; Plano, TX</div>
+            <div class="about-detail"><span class="about-detail-icon">&#128205;</span> Plano, TX &mdash; Serving all of DFW</div>
+            <div class="about-detail"><span class="about-detail-icon">&#128222;</span> (484) 919-2921</div>
+            <div class="about-detail"><span class="about-detail-icon">&#9993;</span> matthew.shaffer54@gmail.com</div>
+            <div class="about-detail"><span class="about-detail-icon">&#128279;</span> github.com/matthewshafferdev</div>
+            <div class="about-float">
+              <span class="about-float-big">&lt;5</span>
+              Days avg.<br />delivery
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <div class="about-section-eyebrow">// About</div>
+          <h2 class="about-section-title">A Local Developer Who Actually Picks Up the Phone.</h2>
+          <p class="about-text">I am a Plano-based web developer with a background spanning <strong>e-commerce operations, financial analysis, AI workflow integration, and front-end development</strong>. Everything I have built professionally has been self-taught &mdash; which means I move fast, solve problems independently, and do not need hand-holding to deliver.</p>
+          <p class="about-text">What sets me apart from agencies is speed and honesty. I use modern tools to build faster than a traditional developer &mdash; which means you get a <strong>better product, delivered faster, at a fraction of the agency price</strong>. No bloated timelines, no surprise invoices, no project managers adding cost without adding value.</p>
+          <p class="about-text">I work exclusively with <strong>local DFW businesses</strong> who deserve a proper online presence but have been priced out of agency quotes or burned by cheap work. If that sounds like you, let's talk.</p>
+          <a href="tel:4849192921" class="btn-white">&#128222; Call (484) 919-2921</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="section-wrap">
+      <div class="cta-inner reveal">
+        <div class="cta-eyebrow">// Ready to Get Started?</div>
+        <h2 class="cta-title">Let's Get Your Phone Ringing.</h2>
+        <p class="cta-sub">I'll build you a free mockup before you commit to anything. See exactly what your business could look like online &mdash; then decide.</p>
+        <div class="cta-buttons">
+          <a href="tel:4849192921" class="btn-cta-primary">&#128222; Call (484) 919-2921</a>
+          <a href="mailto:matthew.shaffer54@gmail.com" class="btn-cta-ghost">&#9993; Send an Email</a>
+        </div>
+        <div class="cta-contact-row">
+          <div class="cta-contact-item">
+            <div class="cta-contact-label">Phone</div>
+            <a href="tel:4849192921" class="cta-contact-value">(484) 919-2921</a>
+          </div>
+          <div class="cta-contact-item">
+            <div class="cta-contact-label">Email</div>
+            <a href="mailto:matthew.shaffer54@gmail.com" class="cta-contact-value">matthew.shaffer54@gmail.com</a>
+          </div>
+          <div class="cta-contact-item">
+            <div class="cta-contact-label">Location</div>
+            <span class="cta-contact-value">Plano, TX &mdash; DFW</span>
+          </div>
+          <div class="cta-contact-item">
+            <div class="cta-contact-label">Hours</div>
+            <span class="cta-contact-value">Mon&ndash;Sat, 8am&ndash;7pm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Matthew <span>Shaffer</span></div>
+    <ul class="footer-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">&copy; 2026 Matthew Shaffer &bull; Plano, TX</div>
+  </footer>
+
+  <script>
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      revealObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
